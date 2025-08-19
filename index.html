@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contract Senior Integrations Engineer — Pie Insurance</title>
+  <meta name="description" content="Glitchy space‑adventure job description for a Senior Integrations Engineer (Workato/IPaaS, AWS, TypeScript/C#) at Pie Insurance." />
+
+  <!-- Fonts (with safe fallbacks) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0a0f1f;
+      --bg-2:#091022;
+      --panel:#0e1428cc;
+      --txt:#e7f4ff;
+      --muted:#a8b4c7;
+      --primary:#8b5cf6;   /* neon violet */
+      --accent:#00f0ff;    /* aqua */
+      --hot:#ff2d95;       /* magenta */
+      --acid:#b3ff00;      /* lime */
+      --glow:0 0 12px var(--accent), 0 0 32px var(--accent);
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+      --glass:backdrop-filter: blur(14px) saturate(140%); 
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--txt);
+      background: radial-gradient(1200px 800px at 80% -10%, #1b2a5a55, transparent 60%),
+                  radial-gradient(900px 700px at -10% 110%, #4a006e3a, transparent 60%),
+                  linear-gradient(180deg, #05070f 0%, var(--bg) 35%, var(--bg-2) 100%);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      overflow-x:hidden;
+      background-attachment: fixed;
+    }
+
+    /* Starfield */
+    #starfield{
+      position:fixed; inset:0; z-index:-2;
+      width:100%; height:100%;
+      display:block;
+    }
+
+    /* Subtle scanlines */
+    .scanlines::before{
+      content:""; pointer-events:none;
+      position:fixed; inset:0; z-index:-1;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,.03) 0px,
+        rgba(255,255,255,.03) 1px,
+        transparent 2px,
+        transparent 3px
+      );
+      mix-blend-mode:soft-light;
+    }
+
+    /* Neon link */
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* Container */
+    .wrap{max-width:1100px; margin:0 auto; padding:24px}
+
+    /* Top HUD */
+    .hud{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; margin:14px 0 10px 0; opacity:.95;
+    }
+    .brand{
+      font-family: Orbitron, Inter, Arial; 
+      letter-spacing:.06em; font-weight:700;
+      text-transform:uppercase; font-size:14px;
+      color:#cce9ff; display:flex; gap:10px; align-items:center;
+    }
+    .brand-badge{
+      border:1px solid #2c375a; border-radius:999px; padding:6px 10px;
+      background:linear-gradient(180deg, #0c1228, #0a0f1f);
+      box-shadow: inset 0 0 30px #0a1033, 0 0 0 1px #1a2244;
+    }
+    .hud-actions{display:flex; gap:10px; align-items:center}
+    .btn{
+      --btn-bg: linear-gradient(135deg, #0c1733, #0a1023);
+      position:relative; border:1px solid #2b3560; color:var(--txt);
+      padding:10px 14px; border-radius:12px; font-weight:600;
+      text-transform:uppercase; letter-spacing:.06em; font-size:12px;
+      background:var(--btn-bg); box-shadow:var(--shadow);
+      transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+      cursor:pointer;
+    }
+    .btn:hover{ transform: translateY(-1px); border-color:#5161ff }
+    .btn.primary{ 
+      --btn-bg: linear-gradient(135deg, #211050, #0a3b5b);
+      border-color:#3844a7;
+      box-shadow: 0 0 0 1px #3844a7, 0 8px 24px rgba(13, 98, 161,.35);
+    }
+    .btn.glow:hover{ box-shadow: 0 0 12px #00f0ff88, 0 0 32px #00f0ff44 }
+
+    /* Hero */
+    .hero{
+      position:relative;
+      border:1px solid #263056;
+      border-radius:var(--radius);
+      padding:38px 28px 30px 28px;
+      background: linear-gradient(180deg, #0f1738aa, #0b122dcc);
+      box-shadow: var(--shadow); 
+      --glitch-c1:#00f0ff; --glitch-c2:#ff2d95;
+      overflow:hidden;
+      backdrop-filter: blur(10px) saturate(130%);
+    }
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      border:1px solid #355; padding:6px 10px; border-radius:999px;
+      font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:#d8eaff;
+      background:linear-gradient(180deg, #0a1329, #0a0f1f);
+      opacity:.9;
+    }
+    .title{
+      margin:14px 0 6px 0; line-height:1.05;
+      font-family: Orbitron, Inter, Arial;
+      font-weight:800; font-size: clamp(28px, 5vw, 64px);
+      letter-spacing:.02em; text-transform:uppercase;
+      text-shadow: 0 0 20px rgba(0,240,255,.25);
+      position:relative; 
+    }
+    .title .glitch {
+      position: relative; display:inline-block;
+      --slice1: 2px; --slice2: -2px;
+      filter: drop-shadow(0 0 10px rgba(0,240,255,.25));
+    }
+    .title .glitch::before, .title .glitch::after{
+      content: attr(data-text); position:absolute; left:0; top:0; width:100%;
+      clip-path: polygon(0 0, 100% 0, 100% 49%, 0 49%); 
+      color: var(--glitch-c1); 
+      transform: translateX(var(--slice1));
+      mix-blend-mode:screen;
+      animation: glitchX 2.8s infinite linear alternate;
+    }
+    .title .glitch::after{
+      clip-path: polygon(0 51%, 100% 51%, 100% 100%, 0 100%);
+      color: var(--glitch-c2);
+      transform: translateX(var(--slice2));
+      animation: glitchY 3.1s infinite linear alternate;
+    }
+    @keyframes glitchX{ 
+      0%{ transform: translateX(2px) }
+      50%{ transform: translateX(-3px) }
+      100%{ transform: translateX(1px) }
+    }
+    @keyframes glitchY{ 
+      0%{ transform: translateX(-1px) }
+      50%{ transform: translateX(3px) }
+      100%{ transform: translateX(-2px) }
+    }
+    .subtitle{
+      color:var(--muted); max-width:70ch; line-height:1.6; font-size:15px;
+    }
+
+    /* Marquee */
+    .marquee{
+      margin-top:18px; border-top:1px dashed #2b3560; border-bottom:1px dashed #2b3560;
+      overflow:hidden; white-space:nowrap; position:relative;
+      background: linear-gradient(90deg, #0b1325, #0b1427);
+    }
+    .marquee span{
+      display:inline-block; padding:10px 22px; color:#a7dfff; font-family: "Share Tech Mono", monospace;
+      text-transform:uppercase; letter-spacing:.12em; opacity:.9;
+      animation: slide 18s linear infinite;
+    }
+    @keyframes slide{
+      from{ transform:translateX(0) } to{ transform:translateX(-100%) }
+    }
+
+    /* Sections */
+    section{
+      margin:24px 0; padding:20px;
+      border:1px solid #263056; border-radius:var(--radius);
+      background: linear-gradient(180deg, #0d1333cc, #0b1230cc);
+      box-shadow: var(--shadow); 
+      --glass;
+    }
+    section h2{
+      margin:0 0 12px 0; font-family: Orbitron, Inter, Arial; text-transform:uppercase; letter-spacing:.06em;
+      font-size: clamp(18px, 3vw, 26px);
+      background: linear-gradient(90deg, var(--accent), var(--primary), var(--hot));
+      -webkit-background-clip: text; background-clip: text; color:transparent;
+      filter: drop-shadow(0 0 12px rgba(0,240,255,.3));
+    }
+
+    /* Grid Cards */
+    .grid{ display:grid; gap:16px }
+    @media (min-width: 860px){
+      .grid.cols-2{ grid-template-columns: 1fr 1fr }
+      .grid.cols-3{ grid-template-columns: repeat(3, 1fr) }
+    }
+    .card{
+      border:1px solid #2a345c; border-radius:16px; padding:16px;
+      background: linear-gradient(180deg, #0c1330, #0a1026);
+      position:relative; overflow:hidden;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .card:hover{ transform: translateY(-2px); border-color:#4e5eff; box-shadow: 0 10px 28px rgba(35,93,180,.25) }
+    .card h3{
+      margin:0 0 8px 0; font-size:16px; letter-spacing:.08em; text-transform:uppercase; color:#d7e9ff
+    }
+    .card p, .card li{ color:#c9d7ee; line-height:1.6; }
+    .card ul{ margin:8px 0 0 0; padding-left:18px }
+    .card li{ margin:6px 0 }
+
+    /* Tag pills */
+    .tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px }
+    .tag{
+      font-family:"Share Tech Mono", monospace; font-size:12px; letter-spacing:.06em;
+      border:1px solid #2b3560; color:#cce9ff; padding:4px 10px; border-radius:999px; background:#0a1330;
+    }
+
+    /* CTA footer */
+    .cta{
+      text-align:center; padding:22px 16px; border:1px dashed #3844a7; border-radius:16px;
+      background: linear-gradient(180deg, #101a4a88, #0d163b88);
+    }
+    .cta .big{
+      display:inline-block; margin:8px 0 0 0; 
+      font-family: Orbitron, Inter, Arial; font-weight:700; letter-spacing:.04em; 
+      text-transform:uppercase; font-size: clamp(18px, 3.5vw, 28px);
+      text-shadow: 0 0 18px rgba(0,240,255,.4);
+    }
+    .cta .btn{ font-size:14px; padding:14px 16px; border-radius:14px }
+
+    /* Footer */
+    footer{
+      color:#9fb3d4; font-size:12px; margin:18px 0 38px 0; text-align:center; opacity:.8
+    }
+
+    /* Reduce motion preference */
+    @media (prefers-reduced-motion: reduce){
+      .title .glitch::before, .title .glitch::after, .marquee span{ animation: none }
+    }
+  </style>
+</head>
+<body class="scanlines">
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <div class="wrap">
+    <div class="hud">
+      <div class="brand">
+        <span class="brand-badge">PIE // INSURTECH</span>
+        <span>Global Engineering — Integrations</span>
+      </div>
+      <div class="hud-actions">
+        <button class="btn" id="glitchToggle" title="Toggle Glitch FX">Glitch FX</button>
+        <button class="btn primary glow" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'})">Apply</button>
+      </div>
+    </div>
+
+    <header class="hero" role="banner">
+      <span class="chip">Contract • Remote (EMEA preferred)</span>
+      <h1 class="title">
+        <span class="glitch" data-text="Senior Integrations Engineer">Senior Integrations Engineer</span>
+      </h1>
+      <p class="subtitle">
+        Welcome, Traveler. We’re charting clean, observable constellations between SaaS galaxies.
+        Your mission: design <strong>Workato</strong> recipes and platform integrations that hum like a warp core,
+        scale like a Dyson sphere, and keep our ops constellation shining bright in <strong>AWS</strong>.
+        Bring your API lightsaber (TypeScript or C#), your IPaaS toolkit, and a healthy respect for observability.
+      </p>
+      <div class="marquee" aria-hidden="true">
+        <span>Workato</span><span>APIs</span><span>AWS</span><span>TypeScript</span><span>C#</span><span>Observability</span><span>Serverless</span><span>Salesforce</span><span>Workday</span><span>NetSuite</span><span>ServiceNow</span><span>Testing</span><span>Monitoring</span><span>Security</span>
+      </div>
+    </header>
+
+    <section aria-labelledby="mission">
+      <h2 id="mission">Mission</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Why Pie?</h3>
+          <p>
+            Pie modernizes commercial insurance for small businesses—building tools and integrations that make insurance
+            feel <em>easy</em>, not eldritch. We’re product‑led, data‑curious, and allergic to brittle one‑offs. You’ll be a
+            core member of the Integrations discipline, partnering across Product, Customer, Revenue, and Employee domains.
+          </p>
+          <div class="tags">
+            <span class="tag">Product-led</span>
+            <span class="tag">Agile squads</span>
+            <span class="tag">Impact > busywork</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Role Vibe</h3>
+          <p>
+            Pragmatic engineer. Systems thinker. Builder of reusable integration modules, not quick hacks.
+            Obsessed with <strong>observability</strong>, testing, and operational excellence. You like translating fuzzy
+            “we need this to work” into crisp designs, LOEs, and clean deployments.
+          </p>
+          <div class="tags">
+            <span class="tag">Design → Deploy → Iterate</span>
+            <span class="tag">Docs matter</span>
+            <span class="tag">Guardrails, not gatekeeping</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="doit">
+      <h2 id="doit">How You’ll Do It</h2>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Design</h3>
+          <ul>
+            <li>Design, build, document & maintain modular <strong>Workato</strong> integrations with best practices.</li>
+            <li>Partner with Software Engineering to migrate custom builds → Workato cleanly.</li>
+            <li>Define technical designs, test strategies, and monitoring/observability plans.</li>
+            <li>Translate stakeholder needs into high‑level designs & sensible LOE estimates.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Continuous Improvement</h3>
+          <ul>
+            <li>Own the full lifecycle: collaborate → ship → monitor → iterate.</li>
+            <li>Proactively hunt bottlenecks; tune performance before alerts wake anyone up.</li>
+            <li>Evolve fast tests that guard quality without slowing delivery.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Operational Excellence</h3>
+          <ul>
+            <li>Build reusable components that solve <em>multiple</em> integration needs.</li>
+            <li>Champion scalability, security, observability, cost‑efficiency, env management.</li>
+            <li>Weigh system trade‑offs to architect maintainable, future‑proof solutions.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="rightstuff">
+      <h2 id="rightstuff">The Right Stuff</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Your Core Experience</h3>
+          <ul>
+            <li><strong>Workato</strong> (or similar IPaaS) as your home base for integrations.</li>
+            <li>3+ years building/consuming APIs with <strong>TypeScript</strong> or <strong>C#</strong>.</li>
+            <li>Cloud fluency (preferably <strong>AWS</strong>): serverless & managed data stores.</li>
+            <li>Real‑world <strong>observability</strong> and testing frameworks (design + implementation).</li>
+            <li>Comfortable in agile, product‑led environments with iterative delivery.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">API-first</span><span class="tag">Serverless</span><span class="tag">IaC nice-to-have</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Systems You’ll Touch</h3>
+          <ul>
+            <li>Salesforce (sales/service), HRIS (e.g., Workday), finance (Intacct/NetSuite), ServiceNow.</li>
+            <li>Eventing & queues, secrets management, monitoring/alerting stacks.</li>
+            <li>Data contracts, schema evolution, and failure‑resilient orchestrations.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Salesforce</span><span class="tag">Workday</span><span class="tag">NetSuite</span><span class="tag">ServiceNow</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="tech">
+      <h2 id="tech">Tech Stack Highlights</h2>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Languages</h3>
+          <p>TypeScript, C# (plus any scripting you use to automate your life).</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">C#</span></div>
+        </div>
+        <div class="card">
+          <h3>Platforms</h3>
+          <p>Workato, AWS (Lambda, API Gateway, SQS/SNS, Secrets, CloudWatch), managed DBs.</p>
+          <div class="tags"><span class="tag">Workato</span><span class="tag">AWS</span></div>
+        </div>
+        <div class="card">
+          <h3>Ops & Quality</h3>
+          <p>Testing strategies that scale, dashboards that tell the truth, alerting that’s sane.</p>
+          <div class="tags"><span class="tag">Observability</span><span class="tag">Testing</span><span class="tag">Cost-aware</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="culture">
+      <h2 id="culture">Culture & Ways of Working</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>How We Collaborate</h3>
+          <p>Small squads, high trust, crisp docs, async by default. Architecture reviews that are kind and rigorous.</p>
+          <ul>
+            <li>We write it down. Future‑you says thanks.</li>
+            <li>We demo early and often.</li>
+            <li>We favor guardrails over red tape.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Your Superpowers</h3>
+          <ul>
+            <li>Translate business intent into resilient integration designs.</li>
+            <li>Make Workato sing (and document the lyrics).</li>
+            <li>Debug calmly at 03:00 without summoning chaos demons.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="apply" aria-labelledby="apply-title" class="cta">
+      <h2 id="apply-title">Ready to chart the next constellation?</h2>
+      <div class="big">Apply in 2 clicks.</div>
+      <p style="margin:10px 0 16px 0; color:#cfe6ff">Send your CV or profile link. Bonus points for a Workato recipe you’re proud of.</p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap">
+        <a class="btn primary glow" href="mailto:mateuszsiekierka@ntiative.com?subject=Senior%20Integrations%20Engineer%20—%20Pie%20Insurance&body=Hi%20Pie%20Team%2C%0A%0AHere%27s%20my%20profile%20for%20the%20Senior%20Integrations%20Engineer%20role.%0A%0A%3CAdd%20links%20to%20Workato%20recipes%2Fdocs%2Fdashboards%3E%0A">Email CV</a>
+        <a class="btn" href="#!" onclick="copyJD()">Copy JD</a>
+        <a class="btn" href="https://www.pieinsurance.com/culture" target="_blank" rel="noopener">Learn about our culture</a>
+      </div>
+    </section>
+
+    <footer>
+      <div>© Pie Insurance • Integrations Discipline</div>
+      <div style="opacity:.75; margin-top:6px">Built with ❤️, APIs, and an unreasonable amount of observability.</div>
+    </footer>
+  </div>
+
+  <script>
+    /* ==== Starfield ==== */
+    (function(){
+      const c = document.getElementById('starfield');
+      const ctx = c.getContext('2d');
+      let w, h, stars;
+
+      function resize(){
+        w = c.width = window.innerWidth;
+        h = c.height = window.innerHeight;
+        const count = Math.min(350, Math.floor((w*h)/5000));
+        stars = new Array(count).fill(0).map(()=>({
+          x: Math.random()*w,
+          y: Math.random()*h,
+          z: Math.random()*1 + 0.3,
+          r: Math.random()*1.4 + .3,
+          vx: (Math.random()*0.2 - 0.1),
+          vy: (Math.random()*0.2 - 0.1)
+        }));
+      }
+      window.addEventListener('resize', resize, {passive:true});
+      resize();
+
+      function tick(){
+        ctx.clearRect(0,0,w,h);
+        for(const s of stars){
+          s.x += s.vx * s.z;
+          s.y += s.vy * s.z;
+          if(s.x<0) s.x=w; if(s.x>w) s.x=0; if(s.y<0) s.y=h; if(s.y>h) s.y=0;
+          const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, 2.6*s.r);
+          g.addColorStop(0, 'rgba(0,240,255,0.85)');
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(s.x, s.y, 2.6*s.r, 0, Math.PI*2); ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+
+    /* ==== Glitch Toggle (reduce motion friendly) ==== */
+    const toggle = document.getElementById('glitchToggle');
+    let glitchOn = true;
+    toggle.addEventListener('click', ()=>{
+      glitchOn = !glitchOn;
+      document.querySelectorAll('.title .glitch::before, .title .glitch::after'); // placeholder for clarity
+      const styleTagId = 'glitch-style-overrides';
+      let s = document.getElementById(styleTagId);
+      if(!s){ s = document.createElement('style'); s.id = styleTagId; document.head.appendChild(s); }
+      s.textContent = glitchOn ? '' : `
+        .title .glitch::before, .title .glitch::after{ animation: none !important; transform:none !important }
+        .marquee span{ animation: none !important }
+      `;
+      toggle.textContent = glitchOn ? 'Glitch FX' : 'Glitch Off';
+    });
+
+    /* ==== Copy JD to clipboard ==== */
+    async function copyJD(){
+      const text = document.body.innerText.replace(/\n{3,}/g, "\n\n");
+      try{
+        await navigator.clipboard.writeText(text);
+        alert('Job description copied to clipboard ✅');
+      }catch(e){
+        alert('Copy failed — your browser blocked clipboard permissions.');
+      }
+    }
+  </script>
+</body>
+</html>
